@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MainController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">documents-management</a> &gt; <a href="index.source.html" class="el_package">com.documentsapp.controller</a> &gt; <span class="el_source">MainController.java</span></div><h1>MainController.java</h1><pre class="source lang-java linenums">package com.documentsapp.controller;
+
+import com.documentsapp.model.*;
+import com.documentsapp.service.DocumentRepository;
+import com.documentsapp.view.DocumentDialog;
+import com.documentsapp.view.PreviewDialog;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.time.LocalDate;
+
+<span class="nc" id="L19">public class MainController {</span>
+    @FXML private TableView&lt;Document&gt; documentsTable;
+    @FXML private TableColumn&lt;Document, String&gt; nameColumn;
+    @FXML private TableColumn&lt;Document, Boolean&gt; selectColumn;
+    @FXML private Button createInvoiceButton;
+    @FXML private Button createPaymentButton;
+    @FXML private Button createPaymentRequestButton;
+    @FXML private Button saveButton;
+    @FXML private Button loadButton;
+    @FXML private Button previewButton;
+    @FXML private Button deleteButton;
+    @FXML private VBox mainContainer;
+    
+    private DocumentRepository repository;
+    private ObservableList&lt;Document&gt; documents;
+    
+    public void initialize() {
+<span class="nc" id="L36">        repository = new DocumentRepository();</span>
+<span class="nc" id="L37">        documents = FXCollections.observableArrayList();</span>
+<span class="nc" id="L38">        documentsTable.setItems(documents);</span>
+        
+<span class="nc" id="L40">        nameColumn.setCellValueFactory(data -&gt; </span>
+<span class="nc" id="L41">            new javafx.beans.property.SimpleStringProperty(data.getValue().getDisplayName()));</span>
+        
+<span class="nc" id="L43">        selectColumn.setCellFactory(col -&gt; new TableCell&lt;Document, Boolean&gt;() {</span>
+<span class="nc" id="L44">            private final CheckBox checkBox = new CheckBox();</span>
+            
+            {
+<span class="nc" id="L47">                checkBox.setOnAction(e -&gt; {</span>
+<span class="nc" id="L48">                    Document doc = getTableRow().getItem();</span>
+<span class="nc bnc" id="L49" title="All 2 branches missed.">                    if (doc != null) {</span>
+                    }
+<span class="nc" id="L51">                });</span>
+            }
+            
+            @Override
+            protected void updateItem(Boolean item, boolean empty) {
+<span class="nc" id="L56">                super.updateItem(item, empty);</span>
+<span class="nc bnc" id="L57" title="All 2 branches missed.">                if (empty) {</span>
+<span class="nc" id="L58">                    setGraphic(null);</span>
+                } else {
+<span class="nc" id="L60">                    setGraphic(checkBox);</span>
+                }
+<span class="nc" id="L62">            }</span>
+        });
+        
+<span class="nc" id="L65">        setupResponsiveLayout();</span>
+<span class="nc" id="L66">    }</span>
+    
+    @FXML
+    private void createInvoice() {
+<span class="nc" id="L70">        DocumentDialog dialog = new DocumentDialog(&quot;Накладная&quot;, getStage());</span>
+<span class="nc" id="L71">        Invoice invoice = dialog.showInvoiceDialog();</span>
+<span class="nc bnc" id="L72" title="All 2 branches missed.">        if (invoice != null) {</span>
+<span class="nc" id="L73">            repository.addDocument(invoice);</span>
+<span class="nc" id="L74">            documents.setAll(repository.getAllDocuments());</span>
+        }
+<span class="nc" id="L76">    }</span>
+    
+    @FXML
+    private void createPayment() {
+<span class="nc" id="L80">        DocumentDialog dialog = new DocumentDialog(&quot;Платёжка&quot;, getStage());</span>
+<span class="nc" id="L81">        Payment payment = dialog.showPaymentDialog();</span>
+<span class="nc bnc" id="L82" title="All 2 branches missed.">        if (payment != null) {</span>
+<span class="nc" id="L83">            repository.addDocument(payment);</span>
+<span class="nc" id="L84">            documents.setAll(repository.getAllDocuments());</span>
+        }
+<span class="nc" id="L86">    }</span>
+    
+    @FXML
+    private void createPaymentRequest() {
+<span class="nc" id="L90">        DocumentDialog dialog = new DocumentDialog(&quot;Заявка на оплату&quot;, getStage());</span>
+<span class="nc" id="L91">        PaymentRequest request = dialog.showPaymentRequestDialog();</span>
+<span class="nc bnc" id="L92" title="All 2 branches missed.">        if (request != null) {</span>
+<span class="nc" id="L93">            repository.addDocument(request);</span>
+<span class="nc" id="L94">            documents.setAll(repository.getAllDocuments());</span>
+        }
+<span class="nc" id="L96">    }</span>
+    
+    @FXML
+    private void saveDocument() {
+<span class="nc" id="L100">        Document selected = documentsTable.getSelectionModel().getSelectedItem();</span>
+<span class="nc bnc" id="L101" title="All 2 branches missed.">        if (selected != null) {</span>
+<span class="nc" id="L102">            repository.saveToFile(selected, getStage());</span>
+        }
+<span class="nc" id="L104">    }</span>
+    
+    @FXML
+    private void loadDocument() {
+<span class="nc" id="L108">        Document doc = repository.loadFromFile(getStage());</span>
+<span class="nc bnc" id="L109" title="All 2 branches missed.">        if (doc != null) {</span>
+<span class="nc" id="L110">            repository.addDocument(doc);</span>
+<span class="nc" id="L111">            documents.setAll(repository.getAllDocuments());</span>
+        }
+<span class="nc" id="L113">    }</span>
+    
+    @FXML
+    private void previewDocument() {
+<span class="nc" id="L117">        Document selected = documentsTable.getSelectionModel().getSelectedItem();</span>
+<span class="nc bnc" id="L118" title="All 2 branches missed.">        if (selected != null) {</span>
+<span class="nc" id="L119">            PreviewDialog preview = new PreviewDialog(selected, getStage());</span>
+<span class="nc" id="L120">            preview.show();</span>
+        }
+<span class="nc" id="L122">    }</span>
+    
+    @FXML
+    private void deleteSelected() {
+<span class="nc" id="L126">        ObservableList&lt;Document&gt; selectedItems = documentsTable.getSelectionModel().getSelectedItems();</span>
+<span class="nc bnc" id="L127" title="All 2 branches missed.">        if (!selectedItems.isEmpty()) {</span>
+<span class="nc" id="L128">            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);</span>
+<span class="nc" id="L129">            alert.setTitle(&quot;Удаление документов&quot;);</span>
+<span class="nc" id="L130">            alert.setHeaderText(&quot;Вы уверены, что хотите удалить выбранные документы?&quot;);</span>
+<span class="nc" id="L131">            alert.setContentText(&quot;Будет удалено &quot; + selectedItems.size() + &quot; документов.&quot;);</span>
+            
+<span class="nc bnc" id="L133" title="All 2 branches missed.">            if (alert.showAndWait().get() == ButtonType.OK) {</span>
+<span class="nc" id="L134">                repository.removeDocuments(selectedItems);</span>
+<span class="nc" id="L135">                documents.setAll(repository.getAllDocuments());</span>
+            }
+        }
+<span class="nc" id="L138">    }</span>
+    
+    private void setupResponsiveLayout() {
+<span class="nc" id="L141">        documentsTable.prefHeightProperty().bind(mainContainer.heightProperty().subtract(100));</span>
+<span class="nc" id="L142">        documentsTable.prefWidthProperty().bind(mainContainer.widthProperty());</span>
+        
+<span class="nc" id="L144">        nameColumn.prefWidthProperty().bind(documentsTable.widthProperty().multiply(0.8));</span>
+<span class="nc" id="L145">        selectColumn.prefWidthProperty().bind(documentsTable.widthProperty().multiply(0.2));</span>
+<span class="nc" id="L146">    }</span>
+    
+    private Stage getStage() {
+<span class="nc" id="L149">        return (Stage) documentsTable.getScene().getWindow();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

@@ -1,0 +1,10 @@
+com\documentsapp\model\Invoice.class
+com\documentsapp\model\Document.class
+com\documentsapp\controller\MainController.class
+com\documentsapp\model\Payment.class
+com\documentsapp\service\DocumentRepository.class
+com\documentsapp\view\DocumentDialog.class
+com\documentsapp\controller\MainController$1.class
+com\documentsapp\model\PaymentRequest.class
+com\documentsapp\Main.class
+com\documentsapp\view\PreviewDialog.class

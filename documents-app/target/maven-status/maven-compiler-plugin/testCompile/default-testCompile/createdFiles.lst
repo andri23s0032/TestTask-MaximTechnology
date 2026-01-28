@@ -1,0 +1,6 @@
+com\documentsapp\model\DocumentTest$InvoiceTest.class
+com\documentsapp\model\DocumentTest$PaymentRequestTest.class
+com\documentsapp\model\DocumentTest.class
+com\documentsapp\model\DocumentTest$CommonDocumentTests.class
+com\documentsapp\service\DocumentRepositoryTest.class
+com\documentsapp\model\DocumentTest$PaymentTest.class

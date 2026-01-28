@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Invoice.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">documents-management</a> &gt; <a href="index.source.html" class="el_package">com.documentsapp.model</a> &gt; <span class="el_source">Invoice.java</span></div><h1>Invoice.java</h1><pre class="source lang-java linenums">package com.documentsapp.model;
+
+import java.time.LocalDate;
+
+public class Invoice extends Document {
+    private String currency;
+    private double exchangeRate;
+    private String product;
+    private double quantity;
+    
+    public Invoice() {
+<span class="nc" id="L12">        super();</span>
+<span class="nc" id="L13">    }</span>
+    
+    public Invoice(String number, LocalDate date, String user, double amount,
+                   String currency, double exchangeRate, String product, double quantity) {
+<span class="fc" id="L17">        super(number, date, user, amount);</span>
+<span class="fc" id="L18">        this.currency = currency;</span>
+<span class="fc" id="L19">        this.exchangeRate = exchangeRate;</span>
+<span class="fc" id="L20">        this.product = product;</span>
+<span class="fc" id="L21">        this.quantity = quantity;</span>
+<span class="fc" id="L22">    }</span>
+    
+    @Override
+    public String getType() {
+<span class="fc" id="L26">        return &quot;Накладная&quot;;</span>
+    }
+    
+    @Override
+    public String getDisplayName() {
+<span class="fc" id="L31">        return String.format(&quot;Накладная от %s номер %s&quot;, </span>
+<span class="fc" id="L32">            date.toString(), number);</span>
+    }
+    
+<span class="fc" id="L35">    public String getCurrency() { return currency; }</span>
+<span class="fc" id="L36">    public void setCurrency(String currency) { this.currency = currency; }</span>
+    
+<span class="fc" id="L38">    public double getExchangeRate() { return exchangeRate; }</span>
+<span class="fc" id="L39">    public void setExchangeRate(double exchangeRate) { this.exchangeRate = exchangeRate; }</span>
+    
+<span class="fc" id="L41">    public String getProduct() { return product; }</span>
+<span class="fc" id="L42">    public void setProduct(String product) { this.product = product; }</span>
+    
+<span class="fc" id="L44">    public double getQuantity() { return quantity; }</span>
+<span class="fc" id="L45">    public void setQuantity(double quantity) { this.quantity = quantity; }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

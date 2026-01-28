@@ -1,0 +1,11 @@
+{
+  "type": "invoice",
+  "number": "TEST-INV-001",
+  "date": "2023-12-31",
+  "user": "Тестовый пользователь",
+  "amount": 9999.99,
+  "currency": "RUB",
+  "exchangeRate": 1.0,
+  "product": "Тестовый товар",
+  "quantity": 10.5
+}

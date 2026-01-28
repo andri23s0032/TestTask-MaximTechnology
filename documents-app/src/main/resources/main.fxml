@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.documentsapp.controller.MainController">
+    
+    <top>
+        <VBox spacing="5">
+            <ToolBar>
+                <Label text="Документы" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            </ToolBar>
+            <HBox spacing="10" style="-fx-padding: 10;">
+                <Button text="Накладная" fx:id="createInvoiceButton" 
+                        onAction="#createInvoice"/>
+                <Button text="Платёжка" fx:id="createPaymentButton" 
+                        onAction="#createPayment"/>
+                <Button text="Заявка на оплату" fx:id="createPaymentRequestButton" 
+                        onAction="#createPaymentRequest"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <center>
+        <VBox fx:id="mainContainer" spacing="10" style="-fx-padding: 10;">
+            <TableView fx:id="documentsTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="nameColumn" text="Название документа"/>
+                    <TableColumn fx:id="selectColumn" text="Выбрать"/>
+                </columns>
+            </TableView>
+            
+            <HBox spacing="10">
+                <Button text="Сохранить" fx:id="saveButton" 
+                        onAction="#saveDocument"/>
+                <Button text="Загрузить" fx:id="loadButton" 
+                        onAction="#loadDocument"/>
+                <Button text="Просмотр" fx:id="previewButton" 
+                        onAction="#previewDocument"/>
+                <Button text="Удалить выбранные" fx:id="deleteButton" 
+                        style="-fx-background-color: #ff4444; -fx-text-fill: white;"
+                        onAction="#deleteSelected"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
